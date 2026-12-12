@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<title>生日快乐</title>
+<style>
+  *{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent;}
+  html,body{height:100%;overflow:hidden;}
+  body{
+    background:radial-gradient(ellipse at 50% 40%,#1b1430 0%,#0b0912 55%,#05040a 100%);
+    display:flex;align-items:center;justify-content:center;
+    font-family:"PingFang SC","Microsoft YaHei",sans-serif;
+    color:#fff;
+  }
+  #stars{position:fixed;inset:0;pointer-events:none;}
+  .star{position:absolute;border-radius:50%;background:#fff;animation:tw 3s infinite ease-in-out;}
+  @keyframes tw{0%,100%{opacity:.15;}50%{opacity:.9;}}
+
+  .wrap{position:relative;z-index:2;text-align:center;padding:24px;}
+
+  /* 轻松熊 */
+  .bear{position:relative;width:120px;height:104px;margin:0 auto 6px;}
+  .ear{position:absolute;top:0;width:34px;height:34px;border-radius:50%;background:#c8915a;}
+  .ear.l{left:14px;} .ear.r{right:14px;}
+  .ear::after{content:"";position:absolute;inset:9px;border-radius:50%;background:#f0d0ad;}
+  .head{position:absolute;left:50%;top:12px;transform:translateX(-50%);
+        width:88px;height:80px;border-radius:46% 46% 48% 48%;background:#dcae7b;}
+  .face{position:absolute;left:50%;top:52px;transform:translateX(-50%);
+        width:52px;height:38px;border-radius:50%;background:#f7e5cd;}
+  .eye{position:absolute;top:74px;width:8px;height:8px;border-radius:50%;background:#3a2a1c;}
+  .eye.l{left:38px;} .eye.r{right:38px;}
+  .nose{position:absolute;left:50%;top:88px;transform:translateX(-50%);
+        width:12px;height:9px;border-radius:50%;background:#6b4a2b;}
+
+  /* 蛋糕 */
+  .cake{position:relative;width:132px;height:76px;margin:10px auto 0;}
+  .candle{position:absolute;left:50%;top:-34px;transform:translateX(-50%);
+          width:8px;height:40px;border-radius:3px;
+          background:linear-gradient(#f6e6b8,#e9cf8e);}
+  .flame{position:absolute;left:50%;top:-58px;transform:translateX(-50%);
+         width:16px;height:26px;border-radius:50% 50% 45% 45%;
+         background:radial-gradient(circle at 50% 70%,#fff8b0,#ffc23c 55%,#ff7a1a);
+         filter:blur(.4px);animation:flick .35s infinite alternate;
+         box-shadow:0 0 22px 6px rgba(255,180,60,.45);}
+  @keyframes flick{from{transform:translateX(-50%) scale(.92) rotate(-3deg);}
+                   to{transform:translateX(-50%) scale(1.08) rotate(3deg);}}
+  .tier{position:absolute;left:0;bottom:0;width:132px;height:54px;
+        border-radius:10px 10px 6px 6px;
+        background:linear-gradient(#3a2b52,#241a36);
+        box-shadow:inset 0 6px 0 rgba(255,255,255,.12),0 10px 24px rgba(0,0,0,.5);}
+  .top{position:absolute;left:0;top:0;width:132px;height:22px;border-radius:50%;
+       background:linear-gradient(#f7e9d0,#e8d3b0);}
+  .plate{position:absolute;left:-12px;bottom:-8px;width:156px;height:14px;border-radius:50%;
+         background:rgba(255,255,255,.14);blur;filter:blur(1px);}
+
+  /* 文字 */
+  #type{margin-top:22px;font-size:19px;line-height:1.9;letter-spacing:1px;
+        min-height:120px;color:#ffe9c7;white-space:pre-line;}
+  #cursor{animation:blink 1s infinite;}
+  @keyframes blink{50%{opacity:0;}}
+  .hint{margin-top:14px;font-size:12px;color:rgba(255,255,255,.35);}
+</style>
+</head>
+<body>
+<div id="stars"></div>
+
+<div class="wrap">
+  <div class="bear">
+    <div class="ear l"></div><div class="ear r"></div>
+    <div class="head"><div class="face"></div></div>
+    <div class="eye l"></div><div class="eye r"></div>
+    <div class="nose"></div>
+  </div>
+
+  <div class="cake">
+    <div class="flame"></div>
+    <div class="candle"></div>
+    <div class="top"></div>
+    <div class="tier"></div>
+    <div class="plate"></div>
+  </div>
+
+  <div id="type"></div>
+  <div class="hint">轻触屏幕</div>
+</div>
+
+<script>
+/* 星星 */
+const box=document.getElementById('stars');
+for(let i=0;i<70;i++){
+  const s=document.createElement('div');
+  s.className='star';
+  const size=Math.random()*2+1;
+  s.style.width=size+'px';s.style.height=size+'px';
+  s.style.left=Math.random()*100+'%';
+  s.style.top=Math.random()*100+'%';
+  s.style.animationDelay=(Math.random()*3)+'s';
+  box.appendChild(s);
+}
+
+/* 打字 */
+const lines=[
+  "生日快乐。",
+  "今天不聊别的，就想跟你说一句：",
+  "这一年，辛苦了。",
+  "愿你往后每天都睡得着。"
+];
+const el=document.getElementById('type');
+let li=0,ci=0,cur=document.createElement('span');
+cur.id='cursor';cur.textContent='|';
+el.appendChild(cur);
+
+function type(){
+  if(li>=lines.length) return;
+  const line=lines[li];
+  if(ci<line.length){
+    el.insertBefore(document.createTextNode(line[ci]),cur);
+    ci++;setTimeout(type,110);
+  }else{
+    if(li<lines.length-1){el.insertBefore(document.createTextNode('\n'),cur);}
+    li++;ci=0;setTimeout(type,600);
+  }
+}
+setTimeout(type,800);
+
+/* 点点星光 */
+document.body.addEventListener('click',e=>{
+  for(let i=0;i<14;i++){
+    const p=document.createElement('div');
+    p.className='star';
+    p.style.width=p.style.height='4px';
+    p.style.left=e.clientX+'px';p.style.top=e.clientY+'px';
+    p.style.transition='transform 1s ease-out,opacity 1s';
+    box.appendChild(p);
+    requestAnimationFrame(()=>{
+      p.style.transform=`translate(${(Math.random()-.5)*160}px,${(Math.random()-.5)*160}px)`;
+      p.style.opacity='0';
+    });
+    setTimeout(()=>p.remove(),1100);
+  }
+});
+</script>
+</body>
+</html>
